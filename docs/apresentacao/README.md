@@ -32,73 +32,87 @@ O enunciado sugere: história e objetivo, demonstração jogando, o que cada um 
 
 Total: cerca de **5 min 20 s**.
 
-> As falas são uma base: não precisa decorar palavra por palavra. As mesmas falas estão nas **anotações** de cada slide do PowerPoint, sem o nome de quem fala.
+> **Não precisa decorar.** As falas são curtas de propósito: frases simples, uma ideia por frase. Antes de cada fala há um *lembrete* com as palavras-chave; com ele, dá para falar com as próprias palavras. As mesmas falas estão nas **anotações** do PowerPoint, sem o nome de quem fala.
 
 ### Bloco do Luiz: parte técnica
 
 **Slide 1 · Capa (0:20)**
 
-> Boa noite, professor. Somos o Grupo 19, formado pelo Luiz, pelo Luccas e pelo Nathan. O nosso jogo é o **Nebula Titan**, um jogo de nave no estilo arcade em que os chefes são montados por partes. Cada parte que você destrói muda a aparência e os ataques do chefe.
+*Lembrete: grupo, nome do jogo, chefes feitos de partes.*
+
+> Boa noite, professor. Somos o Grupo 19: Luiz, Luccas e Nathan.
+>
+> Nosso jogo é o **Nebula Titan**, um jogo de nave em que os chefes são feitos de partes. Cada parte que você destrói muda o chefe.
 
 **Slide 2 · Como o jogo funciona por dentro (1:00)**
 
-> Fizemos o jogo em **JavaScript**, com o **Canvas** para desenhar e a **Web Audio** para o som, **sem engine** e sem nenhuma biblioteca. Escolhemos JavaScript em vez de pygame **porque** ele roda direto no navegador: o jogo abre por um link, até no celular. E não usamos engine **porque** o enunciado pede que a lógica do jogo seja nossa; assim a gente teve que entender o laço, a colisão e o desenho, em vez de receber isso pronto.
+*Lembrete: JavaScript no navegador, sem engine, ritmo fixo, chefes em arquivos, IA declarada.*
+
+> Fizemos o jogo em **JavaScript**, sem engine. JavaScript porque roda no navegador: o jogo abre por um link, até no celular. Sem engine porque o enunciado pede que a lógica seja nossa.
 >
-> Duas decisões técnicas sustentam o jogo. A primeira é o **laço com passo fixo**: o jogo sempre avança um sexagésimo de segundo por vez. Se ele avançasse "o tempo que passou desde o último quadro", num computador lento um tiro rápido podia pular por cima do alvo sem acertar. Com passo fixo, o resultado é o mesmo em qualquer máquina.
+> Duas decisões técnicas importantes.
 >
-> A segunda é descrever os **chefes como dados**: um motor único lê um arquivo com as partes, as fases e os ataques de cada chefe. Com 24 chefes, isso evita repetir código, e corrigir o motor corrige todos de uma vez.
+> Primeiro: o jogo avança sempre no **mesmo ritmo**, 60 vezes por segundo. Assim ele funciona igual em qualquer computador.
 >
-> Usamos **IA**, o Claude Code, como assistente no código, nos testes, na documentação e nos slides. Está declarado no README, como o enunciado exige, e as ideias e decisões foram nossas.
+> Segundo: cada chefe é um **arquivo** com as partes e os ataques, e um único motor lê todos. Corrigindo o motor, corrigimos os 24 chefes.
+>
+> Usamos o **Claude Code** como assistente, e isso está declarado no README.
 
 **Slide 3 · Testes que mudaram o jogo (1:20)**
 
-> Quase todas as mudanças do jogo vieram de **testes**. Fizemos seis tipos.
+*Lembrete: acerto que não contava, chefe invisível, chefes imortais, celular difícil, A/B, tutorial.*
+
+> Quase tudo que mudou no jogo veio de **testes**.
 >
-> **Teste de jogo:** no primeiro teste, eu acertava as asas do chefe e o tiro não contava. A área de acerto estava errada; passamos a usar o formato do desenho, e a primeira fase caiu de 84 para 46 segundos.
+> No primeiro teste, eu acertava o chefe e **não contava**. Corrigimos a área de acerto.
 >
-> **Teste visual:** o chefe final ficou invisível, mesmo com todos os testes passando. Desde então, toda mudança de tela é conferida por captura de tela.
+> O chefe final chegou a ficar **invisível**. Desde então, conferimos toda tela com uma captura.
 >
-> **QA automatizado:** achei chefes impossíveis de vencer, o Vórtice, o Oráculo e a Hidra, porque uma peça sólida bloqueava os tiros. Criamos um teste que joga cada chefe sozinho, atirando de baixo como o jogador, e falha se algum ficar imortal.
+> Também achei chefes **impossíveis de vencer**. Criamos um teste automático que joga cada chefe e avisa se algum ficar imortal.
 >
-> **Pessoas próximas:** minha namorada testou e achou o jogo rápido demais e difícil no celular. Criamos a ajuda do celular: inimigos com 25% menos vida e tiros 20% mais lentos.
+> Minha namorada achou o jogo **rápido demais no celular**. Então, no celular, os inimigos têm menos vida e os tiros são mais lentos.
 >
-> **Teste A/B:** no celular, comparamos dois controles, um joystick e a nave seguindo o dedo. O segundo foi o preferido e virou o padrão.
+> Fizemos um **teste A/B** com dois controles de toque, e o preferido virou o padrão.
 >
-> **Feedback e simulação:** um jogador de fora achou as telas cheias de texto e sentiu falta de um tutorial. Daí vieram o treino de voo, as dicas e o dash no Shift. E uma simulação mostrou que dava para vencer a Hidra parado, o que também corrigimos.
+> E um jogador de fora pediu **menos texto e um tutorial**. Daí veio o treino de voo.
 >
-> Agora o Nathan vai falar das escolhas de design e da história do jogo.
+> Agora o Nathan fala do design e da história.
 
 ### Bloco do Nathan: design, história e demonstração
 
 **Slide 4 · Design (0:45)**
 
-> A aula começou com o Snake. A gente partiu do Galaga, mas mudou o foco para as lutas contra chefes: asas, canhões e escudos são partes separadas, e arrancar uma muda o visual e os ataques do chefe. Fizemos assim **porque** queríamos que o jogador visse o efeito de cada tiro, e que a ordem em que ele destrói as partes mudasse a luta.
+*Lembrete: Galaga, chefes em partes, cinco mundos, poderes, jogo justo.*
+
+> A gente partiu do Galaga, mas o foco são os **chefes**. Eles têm partes separadas, e cada parte destruída muda o chefe. Assim o jogador vê o efeito de cada tiro.
 >
-> A campanha tem **cinco mundos**, com três mini-chefes que você enfrenta na ordem que quiser, para o jogador ter escolha. Cada mini-chefe dá um **buff**, como tiro triplo ou dash. E os chefes ficam mais fortes conforme os seus buffs, **porque** sem isso o jogador ficaria forte demais e o fim do jogo perderia a graça.
+> São **cinco mundos**. Cada mini-chefe dá um poder novo, e os chefes ficam mais fortes junto com você, para o jogo continuar desafiador.
 >
-> Também quisemos que o jogo fosse **justo**: a ideia é que, quando você morre, a culpa seja sua e não do jogo. Por isso os ataques são avisados antes e a área da nave que leva dano é pequena.
+> E o jogo tem que ser **justo**: os ataques são sempre avisados antes.
 
 **Slide 5 · História (0:40)**
 
-> Agora a história. No ano 2187, a armada do **Ômega**, liderada pelo **Titã**, apagou as colônias. A **Vega**, última piloto da Aliança, foge na nave NT-01 para destruir o Ômega no centro da galáxia.
+*Lembrete: Vega, Ômega, poderes = energia dos chefes, onde a história aparece.*
+
+> A história: a **Vega** é a última piloto da Aliança. A armada do **Ômega** apagou as colônias, e ela vai até o centro da galáxia para destruí-lo.
 >
-> A história conversa com o jogo: os buffs são os núcleos de energia que os chefes deixam, e os mundos são o caminho até o Ômega. Ela aparece dentro do jogo, na introdução, entre cada mundo e nos finais de vitória e de derrota, com uma música própria.
+> Os poderes que você ganha são a energia dos chefes derrotados. A história aparece no começo, entre os mundos e nos dois finais.
 
-**Demonstração (1:00)**: o Nathan comenta enquanto o **vídeo do slide 5** roda (um clique nele para tocar). O vídeo segue exatamente a ordem da tabela abaixo, então as falas acompanham as cenas. Se preferirem jogar ao vivo, a tabela também serve: a coluna da esquerda diz o que apertar.
+**Demonstração (1:00)**: o vídeo do slide 5 roda (um clique nele) e o Nathan comenta cada cena com uma frase curta. Se forem jogar ao vivo, a coluna da esquerda diz o que fazer.
 
-| O que fazer no jogo | O que falar |
+| No vídeo / no jogo | O que falar |
 |---|---|
-| Na primeira vez o menu tem só 3 opções: escolher **INICIAR JOGO** | Na primeira vez o menu é simples, para não confundir quem está começando. |
-| Deixar a 1ª página da introdução aparecer, apertar **ENTER** e depois **ESC** | Essa é a introdução. ENTER passa a página e ESC pula. |
-| **Treino de Voo**: mover, destruir os 3 alvos e apertar **P** | Antes da primeira fase tem um treino: ele mostra a tecla e espera você fazer. |
-| Jogar o primeiro setor por uns 15 segundos | Os inimigos entram em formação, como no Galaga. Em cima ficam os pontos; embaixo, as vidas. |
-| Apertar **P** e depois **I** | O P pausa, e o I mostra os buffs. |
-| Voltar ao menu (**Q** na pausa) e abrir **CONTROLES** | Depois de jogar, o menu mostra o resto. Os controles aparecem num teclado, cada ação com uma cor. |
-| Voltar e escolher **DUELO** | Aqui é um chefe. Os colchetes amarelos mostram o ponto fraco, e quando uma asa cai ele muda os ataques. |
+| Menu com 3 opções → **INICIAR JOGO** | Na primeira vez, o menu é simples. |
+| Introdução (ENTER, depois ESC) | Aqui começa a história. |
+| **Treino de Voo** (mover, alvos, P) | Antes de jogar, tem um treino rápido. |
+| Primeiro setor | Os inimigos vêm em formação, como no Galaga. |
+| **P** e depois **I** | P pausa, e I mostra os poderes. |
+| Menu completo → **CONTROLES** | Os controles aparecem num teclado. |
+| **DUELO** com o Titã | Aqui é um chefe. O amarelo marca o ponto fraco. |
 
 **Fechamento (0:15)**
 
-> Na divisão de tarefas, o Luiz fez a programação, o game design e a documentação, e eu e o Luccas cuidamos das músicas e do design das fases. Obrigado! Alguma pergunta?
+> O Luiz fez a programação. Eu e o Luccas fizemos as músicas e as fases. Obrigado! Alguma pergunta?
 
 ### Por que decidimos assim (para estudar antes)
 
