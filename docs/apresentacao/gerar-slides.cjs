@@ -105,7 +105,7 @@ function qr(slide, x, y, size, side) {
 // ------------------------------------------------- 2. Linguagem e tecnologia
 {
   const s = pres.addSlide({ masterName: 'NT_CONTEUDO' });
-  title(s, 'JavaScript no navegador', '01 · LINGUAGEM');
+  title(s, 'Como o jogo funciona por dentro', '01 · TECNOLOGIA');
   const stats = [
     ['0', 'bibliotecas', C.green],
     ['60', 'quadros/s', C.cyan],
@@ -117,43 +117,37 @@ function qr(slide, x, y, size, side) {
     s.addText(label, { x, y: 2.2, w: 1.45, h: 0.3, fontFace: BODY, fontSize: 12, color: C.muted, margin: 0, isTextBox: true });
   });
   s.addText([
-    { text: 'JavaScript + HTML5 Canvas + Web Audio', options: { bold: true, color: C.gold, breakLine: true } },
-    { text: 'Por que não pygame: roda em qualquer navegador e no celular, sem instalar nada; o professor joga pelo link.', options: { bullet: true, breakLine: true } },
-    { text: 'A disciplina inclui web e mobile: controles de toque, joystick e app instalável (PWA).', options: { bullet: true, breakLine: true } },
-    { text: 'Mesmos conceitos das aulas: laço update + draw, cenas como estados, colisão por círculos.', options: { bullet: true } },
+    { text: 'JavaScript + Canvas + Web Audio, sem engine', options: { bold: true, color: C.gold, breakLine: true } },
+    { text: 'Por que não pygame: roda no navegador e no celular; o professor joga pelo link.', options: { bullet: true, breakLine: true } },
+    { text: 'Por que sem engine: o enunciado pede a lógica nossa; aprendemos laço, colisão e desenho.', options: { bullet: true, breakLine: true } },
+    { text: 'Arte e som gerados por código: nenhum arquivo de terceiros para licenciar.', options: { bullet: true } },
   ], { x: 0.5, y: 2.65, w: 4.7, h: 2.3, fontFace: BODY, fontSize: 14, color: C.text, margin: 0, valign: 'top', paraSpaceAfter: 4, isTextBox: true });
-  card(s, {
-    x: 5.5, y: 1.45, w: 4, h: 1.65, color: C.cyan, head: 'Arte e som por código',
-    body: 'Pixel art desenhada a partir de matrizes e música sintetizada em tempo real. Nenhum arquivo de terceiros, então nenhum problema de licença.',
-  });
-  card(s, {
-    x: 5.5, y: 3.3, w: 4, h: 1.65, color: C.green, head: 'Node.js só para rodar',
-    body: 'npm start abre o servidor local; npm test roda os testes. O jogo em si não tem dependências.',
-  });
-  s.addNotes("Fizemos o jogo em JavaScript, com o Canvas para desenhar e a Web Audio para o som. Escolhemos JavaScript em vez de pygame porque ele roda direto no navegador: o jogo abre por um link, até no celular, sem instalar Python nem nada. E a disciplina também trata de web e mobile, então fazia sentido o jogo funcionar nos dois.\n\nOs conceitos são os mesmos das aulas: um laço que atualiza e desenha o jogo 60 vezes por segundo, cada tela é um estado, e a colisão é feita com círculos. A arte e as músicas são geradas pelo próprio código, porque assim não dependemos de arquivos de outras pessoas, que precisariam de licença e crédito. E o projeto tem 362 testes automáticos.");
+  // Decisões técnicas com o motivo de cada uma (v1.8: mais explicação técnica).
+  [
+    ['Laço com passo fixo', 'Sempre 1/60 s por vez: mesmo resultado em qualquer PC, sem tiro pulando o alvo.', C.cyan, 1.4],
+    ['Chefes como dados', 'Um motor lê o arquivo de cada chefe. São 24: corrigir o motor corrige todos.', C.gold, 2.6],
+    ['Uso de IA (declarado)', 'Claude Code em código, testes, docs e slides. Ideias e decisões do grupo.', C.pink, 3.8],
+  ].forEach(([head, body, color, y]) => card(s, { x: 5.5, y, w: 4, h: 1.12, head, body, color }));
+  s.addNotes("Fizemos o jogo em JavaScript, com o Canvas para desenhar e a Web Audio para o som, sem engine e sem nenhuma biblioteca. Escolhemos JavaScript em vez de pygame porque ele roda direto no navegador: o jogo abre por um link, até no celular. E não usamos engine porque o enunciado pede que a lógica do jogo seja nossa; assim a gente teve que entender o laço, a colisão e o desenho, em vez de receber isso pronto.\n\nDuas decisões técnicas sustentam o jogo. A primeira é o laço com passo fixo: o jogo sempre avança um sexagésimo de segundo por vez. Se ele avançasse o tempo que passou desde o último quadro, num computador lento um tiro rápido podia pular por cima do alvo sem acertar. Com passo fixo, o resultado é o mesmo em qualquer máquina.\n\nA segunda é descrever os chefes como dados: um motor único lê um arquivo com as partes, as fases e os ataques de cada chefe. Com 24 chefes, isso evita repetir código, e corrigir o motor corrige todos de uma vez.\n\nUsamos IA, o Claude Code, como assistente no código, nos testes, na documentação e nos slides. Está declarado no README, como o enunciado exige, e as ideias e decisões foram nossas.");
 }
 
 // ------------------------------------------------ 3. Decisões técnicas, dificuldade e IA
 {
   const s = pres.addSlide({ masterName: 'NT_CONTEUDO' });
-  title(s, 'Decisões técnicas', '02 · POR DENTRO DO JOGO');
-  const decisions = [
-    ['Sem engine', 'Laço, colisão, desenho e áudio escritos por nós para entender o que as engines escondem.', C.gold],
-    ['Chefes como dados', 'Um motor único lê a descrição de cada chefe. Com 24 chefes, corrigir o motor corrige todos.', C.cyan],
-    ['PC e celular juntos', 'O mesmo código atende mouse, teclado e toque, e o jogo instala como app e roda offline.', C.green],
+  title(s, 'Testes que mudaram o jogo', '02 · TESTES E QUALIDADE');
+  // Cada cartão: tipo de teste, o que achamos e o que mudou (histórico em DIARIO_DE_DESENVOLVIMENTO.md).
+  const tests = [
+    ['Teste de jogo', '"Acerto, mas não conta." Acerto passou a seguir o desenho: fase 1 de 84 s para 46 s.', C.cyan],
+    ['Teste visual', 'Chefe final invisível com os testes passando. Agora toda tela é conferida por captura.', C.green],
+    ['QA automatizado', 'Três chefes imortais. Um teste joga cada chefe atirando de baixo e acusa o problema.', C.gold],
+    ['Pessoas próximas', 'Rápido demais e difícil no celular. Ajuda: inimigos -25% de vida, tiros 20% mais lentos.', C.pink],
+    ['Teste A/B', 'Joystick (A) × nave segue o dedo (B) no celular. O B foi o preferido e virou o padrão.', C.orange],
+    ['Feedback e simulação', 'Muito texto e sem tutorial; Hidra vencida parada. Vieram treino, dicas e a correção.', C.muted],
   ];
-  decisions.forEach(([head, body, color], i) => {
-    card(s, { x: 0.5 + i * 3.05, y: 1.45, w: 2.9, h: 1.75, head, body, color });
+  tests.forEach(([head, body, color], i) => {
+    card(s, { x: 0.5 + (i % 3) * 3.05, y: 1.4 + Math.floor(i / 3) * 1.85, w: 2.9, h: 1.7, head, body, color });
   });
-  card(s, {
-    x: 0.5, y: 3.4, w: 4.45, h: 1.6, color: C.orange, head: 'Dificuldade técnica',
-    body: 'Um chefe ficava impossível de vencer: o corpo bloqueava os tiros. Criamos testes que jogam cada chefe sozinhos e provam que todos podem ser derrotados.',
-  });
-  card(s, {
-    x: 5.05, y: 3.4, w: 4.45, h: 1.6, color: C.pink, head: 'Uso de IA (declarado)',
-    body: 'Claude Code como assistente de código, testes, documentação e slides. Ideias e decisões do grupo; tudo revisado, testado e jogado por nós.',
-  });
-  s.addNotes("Agora, as decisões técnicas e o porquê de cada uma.\n\nPrimeiro, não usamos engine. O motivo é que a disciplina ensina os fundamentos, como o laço, a colisão e o desenho, e o enunciado pede que a lógica do jogo seja nossa. Numa engine isso já vem pronto; escrevendo à mão, a gente teve que entender cada parte. E o jogo fica leve: abre direto no navegador, sem instalar e sem precisar compilar.\n\nSegundo, os chefes são descritos como dados. No começo o código sabia detalhes de um chefe só. Quando o jogo chegou a 24 chefes, copiar esse código para cada um ia espalhar os mesmos erros por todo lado. Então fizemos um motor único que lê um arquivo com as partes, as fases e os ataques de cada chefe. Assim, um chefe novo é só um arquivo novo, e corrigir o motor corrige todos de uma vez.\n\nTerceiro, o mesmo código serve para o computador e o celular, porque o navegador trata mouse e toque do mesmo jeito; assim não precisamos de duas versões. E o jogo pode ser instalado como app e jogado sem internet.\n\nA maior dificuldade foi um chefe impossível de vencer: na fase 3 da Hidra Glacial, o corpo bloqueava todos os tiros. Com 24 chefes, não dava para jogar tudo de novo a cada mudança, então criamos testes que jogam cada chefe sozinhos e provam que todos podem ser derrotados.\n\nUsamos IA, o Claude Code, como assistente no código, nos testes, na documentação e nos slides. Declaramos no README porque o enunciado exige, e as ideias e decisões foram do grupo.\n\nPassagem: agora a parte de design e a história do jogo.");
+  s.addNotes("Quase todas as mudanças do jogo vieram de testes. Fizemos seis tipos.\n\nTeste de jogo: no primeiro teste, eu acertava as asas do chefe e o tiro não contava. A área de acerto estava errada; passamos a usar o formato do desenho, e a primeira fase caiu de 84 para 46 segundos.\n\nTeste visual: o chefe final ficou invisível, mesmo com todos os testes passando. Desde então, toda mudança de tela é conferida por captura de tela.\n\nQA automatizado: achei chefes impossíveis de vencer, o Vórtice, o Oráculo e a Hidra, porque uma peça sólida bloqueava os tiros. Criamos um teste que joga cada chefe sozinho, atirando de baixo como o jogador, e falha se algum ficar imortal.\n\nPessoas próximas: minha namorada testou e achou o jogo rápido demais e difícil no celular. Criamos a ajuda do celular: inimigos com 25% menos vida e tiros 20% mais lentos.\n\nTeste A/B: no celular, comparamos dois controles, um joystick e a nave seguindo o dedo. O segundo foi o preferido e virou o padrão.\n\nFeedback e simulação: um jogador de fora achou as telas cheias de texto e sentiu falta de um tutorial. Daí vieram o treino de voo, as dicas e o dash no Shift. E uma simulação mostrou que dava para vencer a Hidra parado, o que também corrigimos.\n\nPassagem: agora o Nathan fala das escolhas de design e da história.");
 }
 
 // ------------------------------------------------------- 4. Ideias de design
@@ -172,7 +166,7 @@ function qr(slide, x, y, size, side) {
     card(s, { x: 0.5 + col * 3.15, y: 1.45 + row * 1.85, w: 3.0, h: 1.7, head, body, color });
   });
   shot(s, 'tela-inicial.png', 7.15, 1.4, 3.4, 'Tela inicial');
-  s.addNotes("A aula começou com o Snake. A gente partiu do Galaga, mas mudou o foco para as lutas contra chefes: asas, canhões e escudos são partes separadas, e arrancar uma muda o visual e os ataques do chefe. Fizemos assim porque queríamos que o jogador visse o efeito de cada tiro, e que a ordem em que ele destrói as partes mudasse a luta.\n\nA campanha tem cinco mundos, com três mini-chefes que você enfrenta na ordem que quiser, para o jogador ter escolha. Cada mini-chefe dá um buff, como tiro triplo ou dash. E os chefes ficam mais fortes conforme os seus buffs, porque sem isso o jogador ficaria forte demais e o fim do jogo perderia a graça.\n\nTambém quisemos que o jogo fosse justo: a ideia é que, quando você morre, a culpa seja sua e não do jogo. Por isso os ataques são avisados antes e a área da nave que leva dano é pequena. No celular, o toque é menos preciso que o teclado, então lá os inimigos têm menos vida e os tiros são mais lentos.");
+  s.addNotes("A aula começou com o Snake. A gente partiu do Galaga, mas mudou o foco para as lutas contra chefes: asas, canhões e escudos são partes separadas, e arrancar uma muda o visual e os ataques do chefe. Fizemos assim porque queríamos que o jogador visse o efeito de cada tiro, e que a ordem em que ele destrói as partes mudasse a luta.\n\nA campanha tem cinco mundos, com três mini-chefes que você enfrenta na ordem que quiser, para o jogador ter escolha. Cada mini-chefe dá um buff, como tiro triplo ou dash. E os chefes ficam mais fortes conforme os seus buffs, porque sem isso o jogador ficaria forte demais e o fim do jogo perderia a graça.\n\nTambém quisemos que o jogo fosse justo: quando você morre, a culpa tem que ser sua, e não do jogo. Por isso os ataques são avisados antes e a área da nave que leva dano é pequena.");
 }
 
 // ------------------------------------------------------------- 5. História

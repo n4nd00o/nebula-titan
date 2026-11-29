@@ -18,17 +18,19 @@
 
 O enunciado sugere: história e objetivo, demonstração jogando, o que cada um fez, uma dificuldade técnica e como foi resolvida, uso de IA. Tudo isso está no roteiro abaixo.
 
-**Divisão em dois blocos, sem alternar:** o **Luiz** abre e apresenta toda a parte técnica (slides 1 a 3). Depois passa a palavra uma única vez, e o **Nathan** apresenta as escolhas de design e a história (slides 4 e 5), faz a demonstração e fecha. O Luccas não apresenta, mas é citado na abertura e no fechamento.
+**Divisão em dois blocos, sem alternar:** o **Luiz** abre e apresenta toda a parte técnica: tecnologia e os testes que mudaram o jogo (slides 1 a 3). Depois passa a palavra uma única vez, e o **Nathan** apresenta as escolhas de design e a história (slides 4 e 5), faz a demonstração e fecha. O Luccas não apresenta, mas é citado na abertura e no fechamento.
 
 | Bloco | Parte | Tempo |
 |---|---|---|
 | **Luiz** (técnico) | Slide 1 · Capa | 0:20 |
-| | Slide 2 · Linguagem | 0:50 |
-| | Slide 3 · Decisões técnicas, dificuldade e IA | 1:10 |
-| **Nathan** (design) | Slide 4 · Design | 0:55 |
+| | Slide 2 · Como o jogo funciona por dentro (tecnologia, decisões técnicas, IA) | 1:00 |
+| | Slide 3 · Testes que mudaram o jogo | 1:20 |
+| **Nathan** (design) | Slide 4 · Design | 0:45 |
 | | Slide 5 · História | 0:40 |
 | | Demonstração | 1:00 |
 | | Fechamento | 0:15 |
+
+Total: cerca de **5 min 20 s**.
 
 > As falas são uma base: não precisa decorar palavra por palavra. As mesmas falas estão nas **anotações** de cada slide do PowerPoint, sem o nome de quem fala.
 
@@ -38,37 +40,43 @@ O enunciado sugere: história e objetivo, demonstração jogando, o que cada um 
 
 > Boa noite, professor. Somos o Grupo 19, formado pelo Luiz, pelo Luccas e pelo Nathan. O nosso jogo é o **Nebula Titan**, um jogo de nave no estilo arcade em que os chefes são montados por partes. Cada parte que você destrói muda a aparência e os ataques do chefe.
 
-**Slide 2 · Linguagem (0:50)**
+**Slide 2 · Como o jogo funciona por dentro (1:00)**
 
-> Fizemos o jogo em **JavaScript**, com o **Canvas** para desenhar e a **Web Audio** para o som. Escolhemos JavaScript em vez de pygame **porque** ele roda direto no navegador: o jogo abre por um link, até no celular, sem instalar Python nem nada. E a disciplina também trata de web e mobile, então fazia sentido o jogo funcionar nos dois.
+> Fizemos o jogo em **JavaScript**, com o **Canvas** para desenhar e a **Web Audio** para o som, **sem engine** e sem nenhuma biblioteca. Escolhemos JavaScript em vez de pygame **porque** ele roda direto no navegador: o jogo abre por um link, até no celular. E não usamos engine **porque** o enunciado pede que a lógica do jogo seja nossa; assim a gente teve que entender o laço, a colisão e o desenho, em vez de receber isso pronto.
 >
-> Os conceitos são os mesmos das aulas: um laço que atualiza e desenha o jogo 60 vezes por segundo, cada tela é um estado, e a colisão é feita com círculos. A arte e as músicas são geradas pelo próprio código, **porque** assim não dependemos de arquivos de outras pessoas, que precisariam de licença e crédito. E o projeto tem 362 testes automáticos.
+> Duas decisões técnicas sustentam o jogo. A primeira é o **laço com passo fixo**: o jogo sempre avança um sexagésimo de segundo por vez. Se ele avançasse "o tempo que passou desde o último quadro", num computador lento um tiro rápido podia pular por cima do alvo sem acertar. Com passo fixo, o resultado é o mesmo em qualquer máquina.
+>
+> A segunda é descrever os **chefes como dados**: um motor único lê um arquivo com as partes, as fases e os ataques de cada chefe. Com 24 chefes, isso evita repetir código, e corrigir o motor corrige todos de uma vez.
+>
+> Usamos **IA**, o Claude Code, como assistente no código, nos testes, na documentação e nos slides. Está declarado no README, como o enunciado exige, e as ideias e decisões foram nossas.
 
-**Slide 3 · Decisões técnicas (1:10)**
+**Slide 3 · Testes que mudaram o jogo (1:20)**
 
-> Agora, as decisões técnicas e o porquê de cada uma.
+> Quase todas as mudanças do jogo vieram de **testes**. Fizemos seis tipos.
 >
-> Primeiro, **não usamos engine**. O motivo é que a disciplina ensina os fundamentos, como o laço, a colisão e o desenho, e o enunciado pede que a lógica do jogo seja nossa. Numa engine isso já vem pronto; escrevendo à mão, a gente teve que entender cada parte. E o jogo fica leve: abre direto no navegador, sem instalar e sem precisar compilar.
+> **Teste de jogo:** no primeiro teste, eu acertava as asas do chefe e o tiro não contava. A área de acerto estava errada; passamos a usar o formato do desenho, e a primeira fase caiu de 84 para 46 segundos.
 >
-> Segundo, os **chefes são descritos como dados**. No começo o código sabia detalhes de um chefe só. Quando o jogo chegou a 24 chefes, copiar esse código para cada um ia espalhar os mesmos erros por todo lado. Então fizemos um motor único que lê um arquivo com as partes, as fases e os ataques de cada chefe. Assim, um chefe novo é só um arquivo novo, e corrigir o motor corrige todos de uma vez.
+> **Teste visual:** o chefe final ficou invisível, mesmo com todos os testes passando. Desde então, toda mudança de tela é conferida por captura de tela.
 >
-> Terceiro, o **mesmo código serve para o computador e o celular**, porque o navegador trata mouse e toque do mesmo jeito; assim não precisamos de duas versões. E o jogo pode ser instalado como app e jogado sem internet.
+> **QA automatizado:** achei chefes impossíveis de vencer, o Vórtice, o Oráculo e a Hidra, porque uma peça sólida bloqueava os tiros. Criamos um teste que joga cada chefe sozinho, atirando de baixo como o jogador, e falha se algum ficar imortal.
 >
-> A maior dificuldade foi um chefe impossível de vencer: na fase 3 da Hidra Glacial, o corpo bloqueava todos os tiros. Com 24 chefes, não dava para jogar tudo de novo a cada mudança, então criamos testes que jogam cada chefe sozinhos e provam que todos podem ser derrotados.
+> **Pessoas próximas:** minha namorada testou e achou o jogo rápido demais e difícil no celular. Criamos a ajuda do celular: inimigos com 25% menos vida e tiros 20% mais lentos.
 >
-> Usamos **IA**, o Claude Code, como assistente no código, nos testes, na documentação e nos slides. Declaramos no README porque o enunciado exige, e as ideias e decisões foram do grupo.
+> **Teste A/B:** no celular, comparamos dois controles, um joystick e a nave seguindo o dedo. O segundo foi o preferido e virou o padrão.
+>
+> **Feedback e simulação:** um jogador de fora achou as telas cheias de texto e sentiu falta de um tutorial. Daí vieram o treino de voo, as dicas e o dash no Shift. E uma simulação mostrou que dava para vencer a Hidra parado, o que também corrigimos.
 >
 > Agora o Nathan vai falar das escolhas de design e da história do jogo.
 
 ### Bloco do Nathan: design, história e demonstração
 
-**Slide 4 · Design (0:55)**
+**Slide 4 · Design (0:45)**
 
 > A aula começou com o Snake. A gente partiu do Galaga, mas mudou o foco para as lutas contra chefes: asas, canhões e escudos são partes separadas, e arrancar uma muda o visual e os ataques do chefe. Fizemos assim **porque** queríamos que o jogador visse o efeito de cada tiro, e que a ordem em que ele destrói as partes mudasse a luta.
 >
 > A campanha tem **cinco mundos**, com três mini-chefes que você enfrenta na ordem que quiser, para o jogador ter escolha. Cada mini-chefe dá um **buff**, como tiro triplo ou dash. E os chefes ficam mais fortes conforme os seus buffs, **porque** sem isso o jogador ficaria forte demais e o fim do jogo perderia a graça.
 >
-> Também quisemos que o jogo fosse **justo**: a ideia é que, quando você morre, a culpa seja sua e não do jogo. Por isso os ataques são avisados antes e a área da nave que leva dano é pequena. No celular, o toque é menos preciso que o teclado, então lá os inimigos têm menos vida e os tiros são mais lentos.
+> Também quisemos que o jogo fosse **justo**: a ideia é que, quando você morre, a culpa seja sua e não do jogo. Por isso os ataques são avisados antes e a área da nave que leva dano é pequena.
 
 **Slide 5 · História (0:40)**
 
@@ -111,6 +119,21 @@ Esta parte **não é para ler na apresentação**. É para vocês entenderem os 
 | **Testes automáticos** | São 24 chefes: não dá para jogar todos de novo a cada mudança. O teste joga cada chefe sozinho e avisa se algum ficou impossível. | O teste da Hidra passava antes mesmo com o chefe impossível, porque aceitava um espaço de 3 pixels para atirar. Hoje ele exige pelo menos 12 pixels. |
 | **Declarar a IA** | O enunciado exige a declaração; IA não declarada é violação de autoria. | Os testes e o jogo jogado por nós são a forma de garantir que entendemos e conferimos o que foi gerado. |
 
+**Testes que fizemos (Luiz)**
+
+Tudo isso está registrado, com mais detalhe, no [diário de desenvolvimento](../DIARIO_DE_DESENVOLVIMENTO.md) e no [catálogo de testes](../TESTES.md).
+
+| Tipo de teste | O que é | Versão | O que achamos | O que mudou |
+|---|---|---|---|---|
+| **Teste de jogo** (*playtest*) | Jogar e anotar o que parece errado | 1.0.1 | Tiros nas asas do Titã "não contavam": batiam no gerador de escudo escondido embaixo da asa | Acerto pelo formato do desenho (máscara de pixels) e pelo caminho inteiro do tiro. Um **bot** mediu antes e depois: fase 1 de 84 s para 46 s, precisão de 30% para 45% |
+| **Teste visual** | Conferir a tela de verdade, não só a lógica | 1.2.1 | O Leviatã (chefe final) aparecia invisível, e todos os testes passavam | O recorte da nave virou uma operação só, um teste conta essas operações e **toda mudança de tela passou a ser conferida por captura** |
+| **QA automatizado** | Testes que o computador roda sozinho a cada mudança (`npm test` e o GitHub Actions) | 1.4 e 1.4.1 | Vórtice, Oráculo e Hidra imortais: uma peça sólida ficava na frente do ponto fraco | **Teste de garantia**: joga cada chefe atirando de baixo a cada 0,1 s e falha se algum alvo não puder ser atingido. Na Hidra, o teste foi endurecido (fresta mínima de 12 px) **até reproduzir o bug**, e só depois veio a correção |
+| **Pessoas próximas** | Pedir para alguém de fora do código jogar | 1.6 e 1.6.1 | A namorada do Luiz achou o jogo rápido demais e difícil no celular; na segunda rodada, os tiros ainda pareciam rápidos | **Ajuda do celular**: inimigos com 25% menos vida, tiros primeiro 10% e depois **20% mais lentos**, área de dano menor |
+| **Teste A/B** | Comparar duas versões da mesma coisa e ficar com a melhor | 1.6 e 1.6.1 | Controle **A** (joystick com tiro automático) × **B** (a nave segue o dedo) | O **B** foi o preferido de quem testou e **virou o padrão**; o A continua como opção. Foi uma comparação por preferência, sem medir números |
+| **Teste de jogo no celular** | Jogar no aparelho de verdade | 1.6.2 | O joystick parecia atrasado | Era geometria: inverter a direção exigia ~81 unidades de movimento do polegar; com o centro acompanhando o polegar, caiu para ~36 |
+| **Feedback escrito** | Um jogador de fora jogou e mandou um retorno | 1.8 | Telas cheias, texto pequeno, sem tutorial, habilidades esquecidas, dash longe da mão | Menu enxuto, Treino de Voo, dicas de habilidade, teclado desenhado, dash no Shift |
+| **Simulação** | Um programa joga o chefe de um jeito específico e mede o resultado | 1.8 | Com a nave **parada** em 12 pontos da tela, em x≈300 ela vencia a 1ª fase da Hidra em 122 s sem morrer | Tiro dividido em 5 agulhas em vez de 4; virou **teste de regressão** |
+
 **Escolhas de design (Nathan)**
 
 | Decisão | Por quê |
@@ -130,6 +153,10 @@ Esta parte **não é para ler na apresentação**. É para vocês entenderem os 
 |---|---|---|
 | Onde fica o laço principal? | Luiz | Em `src/core/Game.js`: o `loop` chama `update` em passos fixos de 1/60 s e depois `draw`. |
 | Como funciona a colisão? | Luiz | Por círculos: duas coisas colidem quando a distância entre os centros é menor que a soma dos raios (`src/systems/Collision.js`). |
+| O que é um teste A/B? | Luiz | Comparar duas versões da mesma coisa com quem joga e ficar com a melhor. Fizemos com os dois controles de toque: joystick × nave seguindo o dedo. |
+| O que é QA? E teste de regressão? | Luiz | QA é garantir a qualidade testando: no nosso caso, 362 testes que rodam sozinhos a cada mudança. Teste de regressão é o que garante que um bug corrigido não volta, como o da Hidra vencida parada. |
+| Como vocês sabem que nenhum chefe é imortal? | Luiz | Um teste joga cada chefe atirando de baixo, como o jogador, e falha se algum alvo não puder ser atingido (`tests/reachability.test.js`). |
+| Por que passo fixo no laço? | Luiz | Para o jogo andar igual em qualquer computador: com o tempo variável, num PC lento um tiro rápido podia atravessar o alvo sem acertar. |
 | Como foi o uso de IA? | Luiz | Claude Code como assistente; tudo foi revisado, testado e jogado pelo grupo. A declaração está no README, item 9. |
 | Como a dificuldade aumenta? | Nathan | Cada mundo tem inimigos mais rápidos e resistentes, e os chefes de mundo ganham vida e ataque conforme os buffs do jogador. |
 | Por que a história com a Vega? | Nathan | Ela explica as mecânicas: os buffs são os núcleos de energia dos chefes e os mundos são a rota até o Ômega. Os textos ficam em `src/story/story.js`. |
