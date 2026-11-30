@@ -6,11 +6,11 @@
 > **Integrantes:** Luiz Fernando Santana Trindade (RA 824125942) · Luccas Alberto Geraldes Andrade (RA 823116823) · Nathan Silva Barreto (RA 823258091)
 <!-- integrantes:fim -->
 
-**Slides:** [`Nebula-Titan-Apresentacao.pptx`](Nebula-Titan-Apresentacao.pptx), 5 slides, abre no PowerPoint e no Google Slides. Cada slide tem **anotações do apresentador** com o que falar.
+**Slides:** [`Nebula-Titan-Apresentacao.pptx`](Nebula-Titan-Apresentacao.pptx), 6 slides, abre no PowerPoint e no Google Slides. Cada slide tem **anotações do apresentador** com o que falar.
 
 **Vídeo da demonstração:** [`demonstracao.mp4`](demonstracao.mp4), 80 segundos, sem som, gravado na **v1.8**. Ele está **dentro do slide 3** (clique no vídeo para tocar no PowerPoint) e também solto nesta pasta, para abrir em qualquer player. Foi gravado do jogo real, como alguém jogando pela primeira vez: menu da primeira vez → introdução da história → Treino de Voo → primeiro setor → pausa e Meus Buffs → menu completo → tela CONTROLES (teclado desenhado) → Duelo com o Titã, em que uma asa do chefe é destruída. Na gravação a nave estava invencível e o piloto era automático, para o vídeo não depender de ninguém jogar bem.
 
-**QR code:** na **capa** e no **slide 3**, abre [nebula-titan.vercel.app](https://nebula-titan.vercel.app) para quem quiser jogar no celular. A imagem também está em [`docs/images/qr-jogo.png`](../images/qr-jogo.png).
+**QR code:** na **capa**, no **slide 3** e no **fechamento**, abre [nebula-titan.vercel.app](https://nebula-titan.vercel.app) para quem quiser jogar no celular. A imagem também está em [`docs/images/qr-jogo.png`](../images/qr-jogo.png).
 
 **Jogo para a demonstração:** [nebula-titan.vercel.app](https://nebula-titan.vercel.app) (ou `npm start` → http://localhost:5173).
 
@@ -18,23 +18,23 @@
 
 O enunciado sugere: história e objetivo, demonstração jogando, o que cada um fez, uma dificuldade técnica e como foi resolvida, uso de IA. Tudo isso está no roteiro abaixo.
 
-**Ordem:** primeiro o jogo (design, história e demonstração), depois como ele funciona por dentro. O **Luiz** abre, o **Nathan** apresenta design, história e a demonstração, e o **Luiz** volta para a parte técnica, os testes e o fechamento. O Luccas não apresenta, mas é citado na abertura e no fechamento.
+**Ordem:** primeiro o jogo (design, história e demonstração), depois como ele funciona por dentro. O **Nathan** abre e apresenta design, história e a demonstração; depois passa a palavra **uma vez** para o **Luiz**, que apresenta a parte técnica, os testes e o fechamento. O Luccas não apresenta, mas é citado na abertura e no fechamento.
 
 | Quem | Parte | Tempo |
 |---|---|---|
-| **Luiz** | Slide 1 · Capa | 0:20 |
-| **Nathan** | Slide 2 · Design | 0:45 |
+| **Nathan** | Slide 1 · Capa | 0:20 |
+| | Slide 2 · Design | 0:45 |
 | | Slide 3 · História | 0:40 |
 | | Demonstração (vídeo do slide 3) | 1:00 |
 | **Luiz** | Slide 4 · Como o jogo funciona por dentro | 1:00 |
 | | Slide 5 · Testes que mudaram o jogo | 1:20 |
-| | Fechamento | 0:15 |
+| | Slide 6 · Fechamento | 0:15 |
 
 Total: cerca de **5 min 20 s**.
 
 > **Não precisa decorar.** As falas são curtas de propósito: frases simples, uma ideia por frase. Os *lembretes* trazem as palavras-chave, e dá para falar com as próprias palavras. As mesmas falas estão nas **anotações** do PowerPoint, sem o nome de quem fala.
 
-### Luiz: abertura
+### Nathan: abertura, design, história e demonstração
 
 **Slide 1 · Capa (0:20)**
 
@@ -42,11 +42,7 @@ Total: cerca de **5 min 20 s**.
 >
 > Nosso jogo é o **Nebula Titan**, um jogo de nave em que os chefes são feitos de partes. Cada parte que você destrói muda o chefe.
 >
-> Nosso grupo é composto por mim, Luiz, pelo Luccas e pelo Nathan.
->
-> Agora o Nathan fala do design e da história.
-
-### Nathan: design, história e demonstração
+> Nosso grupo é composto por mim, Nathan, pelo Luiz e pelo Luccas.
 
 **Slide 2 · Design (0:45)**
 
@@ -108,7 +104,7 @@ Total: cerca de **5 min 20 s**.
 >
 > E um jogador de fora pediu **menos texto e um tutorial**. Daí veio o treino de voo.
 
-**Fechamento (0:15)**
+**Slide 6 · Fechamento (0:15)**
 
 > Eu fiz a programação. O Luccas e o Nathan fizeram as músicas e as fases. Obrigado! Alguma pergunta?
 

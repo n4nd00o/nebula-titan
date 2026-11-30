@@ -152,7 +152,7 @@ As ideias do jogo (Galaga com chefes de partes destrutíveis, mundos, buffs, con
 
 ### Apresentação
 
-Os slides (5) e o roteiro da apresentação estão em [`docs/apresentacao/`](docs/apresentacao/).
+Os slides (6) e o roteiro da apresentação estão em [`docs/apresentacao/`](docs/apresentacao/).
 
 ## 🎯 Sobre o projeto
 

@@ -99,7 +99,7 @@ function qr(slide, x, y, size, side) {
   s.addText(`${team.course} · Prof. ${team.professor}`, { x: 0.5, y: 4.65, w: 5.8, h: 0.3, fontFace: BODY, fontSize: 11, color: C.muted, margin: 0, isTextBox: true });
   shot(s, 'luta-tita.png', 7.0, 0.45, 3.2, null);
   qr(s, 6.65, 3.9, 0.95, true);
-  s.addNotes("Boa noite, professor e a todos.\n\nNosso jogo é o Nebula Titan, um jogo de nave em que os chefes são feitos de partes. Cada parte que você destrói muda o chefe.\nNosso grupo é composto por mim, Luiz, pelo Luccas e pelo Nathan.\n\nAgora o Nathan fala do design e da história.");
+  s.addNotes("Boa noite, professor e a todos.\n\nNosso jogo é o Nebula Titan, um jogo de nave em que os chefes são feitos de partes. Cada parte que você destrói muda o chefe.\nNosso grupo é composto por mim, Nathan, pelo Luiz e pelo Luccas.");
 }
 
 // ------------------------------------------------------- 2. Ideias de design
@@ -197,7 +197,23 @@ function qr(slide, x, y, size, side) {
   tests.forEach(([head, body, color], i) => {
     card(s, { x: 0.5 + (i % 3) * 3.05, y: 1.4 + Math.floor(i / 3) * 1.85, w: 2.9, h: 1.7, head, body, color });
   });
-  s.addNotes("Quase tudo que mudou no jogo veio de testes.\n\nNo primeiro teste, eu acertava o chefe e não contava. Corrigimos a área de acerto.\n\nO chefe final chegou a ficar invisível. Desde então, conferimos toda tela com uma captura.\n\nTambém achei chefes impossíveis de vencer. Criamos um teste automático que joga cada chefe e avisa se algum ficar imortal.\n\nMinha namorada achou o jogo rápido demais no celular. Então, no celular, os inimigos têm menos vida e os tiros são mais lentos.\n\nFizemos um teste A/B com dois controles de toque, e o preferido virou o padrão.\n\nE um jogador de fora pediu menos texto e um tutorial. Daí veio o treino de voo.\n\nFECHAMENTO: Eu fiz a programação. O Luccas e o Nathan fizeram as músicas e as fases. Obrigado! Alguma pergunta?");
+  s.addNotes("Quase tudo que mudou no jogo veio de testes.\n\nNo primeiro teste, eu acertava o chefe e não contava. Corrigimos a área de acerto.\n\nO chefe final chegou a ficar invisível. Desde então, conferimos toda tela com uma captura.\n\nTambém achei chefes impossíveis de vencer. Criamos um teste automático que joga cada chefe e avisa se algum ficar imortal.\n\nMinha namorada achou o jogo rápido demais no celular. Então, no celular, os inimigos têm menos vida e os tiros são mais lentos.\n\nFizemos um teste A/B com dois controles de toque, e o preferido virou o padrão.\n\nE um jogador de fora pediu menos texto e um tutorial. Daí veio o treino de voo.");
+}
+
+// ------------------------------------------------------------- 6. Fechamento
+{
+  const s = pres.addSlide({ masterName: 'NT_CONTEUDO' });
+  s.addText('OBRIGADO!', { x: 0.5, y: 0.7, w: 6.4, h: 0.9, fontFace: HEAD, fontSize: 50, bold: true, color: C.pink, margin: 0, isTextBox: true });
+  s.addText('Perguntas?', { x: 0.5, y: 1.65, w: 6.4, h: 0.5, fontFace: HEAD, fontSize: 24, bold: true, color: C.gold, margin: 0, isTextBox: true });
+  // Quem fez o quê (vem de integrantes.json).
+  const people = team.members.flatMap((m, i) => [
+    { text: m.name, options: { bold: true, color: C.cyan, breakLine: true } },
+    { text: m.role, options: { color: C.muted, fontSize: 12, breakLine: i < team.members.length - 1, paraSpaceAfter: 8 } },
+  ]);
+  s.addText(people, { x: 0.5, y: 2.55, w: 6.4, h: 1.9, fontFace: BODY, fontSize: 15, color: C.text, margin: 0, valign: 'top', isTextBox: true });
+  s.addText(`${team.group} · ${team.course} · Prof. ${team.professor}`, { x: 0.5, y: 4.65, w: 9, h: 0.3, fontFace: BODY, fontSize: 11, color: C.muted, margin: 0, isTextBox: true });
+  qr(s, 7.35, 1.1, 1.9, false);
+  s.addNotes("FECHAMENTO: Eu fiz a programação. O Luccas e o Nathan fizeram as músicas e as fases. Obrigado! Alguma pergunta?");
 }
 
 // Grava sem as entradas de pasta que o pptxgenjs coloca no ZIP (o OneDrive e
