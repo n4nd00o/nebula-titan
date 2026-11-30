@@ -175,10 +175,11 @@ function qr(slide, x, y, size, side) {
   ], { x: 0.5, y: 2.65, w: 4.7, h: 2.3, fontFace: BODY, fontSize: 14, color: C.text, margin: 0, valign: 'top', paraSpaceAfter: 4, isTextBox: true });
   // Decisões técnicas com o motivo de cada uma (v1.8: mais explicação técnica).
   [
-    ['Laço com passo fixo', 'Sempre 1/60 s por vez: mesmo resultado em qualquer computador, sem tiro pulando o alvo.', C.cyan, 1.45],
-    ['Chefes como dados', 'Um motor lê o arquivo de cada chefe. São 24: corrigir o motor corrige todos.', C.gold, 3.3],
-  ].forEach(([head, body, color, y]) => card(s, { x: 5.5, y, w: 4, h: 1.6, head, body, color }));
-  s.addNotes("Fizemos o jogo em JavaScript, sem engine. JavaScript porque roda no navegador: o jogo abre por um link, até no celular. Sem engine porque julgamos ser mais leve e mais portável, uma vez que não irá precisar instalar nada.\n\nDuas decisões técnicas importantes.\n\nPrimeiro: o jogo avança sempre no mesmo ritmo, 60 vezes por segundo. Assim ele funciona igual em qualquer computador.\n\nSegundo: cada chefe é um arquivo com as partes e os ataques, e um único motor lê todos. Corrigindo o motor, corrigimos os 24 chefes.");
+    ['Laço com passo fixo', 'Sempre 1/60 s por vez: mesmo resultado em qualquer PC, sem tiro pulando o alvo.', C.cyan, 1.4],
+    ['Chefes como dados', 'Um motor lê o arquivo de cada chefe. São 24: corrigir o motor corrige todos.', C.gold, 2.6],
+    ['Uso de IA (declarado)', 'Claude Code como assistente em código, testes e documentação. Ideias e decisões do grupo.', C.pink, 3.8],
+  ].forEach(([head, body, color, y]) => card(s, { x: 5.5, y, w: 4, h: 1.12, head, body, color }));
+  s.addNotes("Fizemos o jogo em JavaScript, sem engine. JavaScript porque roda no navegador: o jogo abre por um link, até no celular. Sem engine porque julgamos ser mais leve e mais portável, uma vez que não irá precisar instalar nada.\n\nDuas decisões técnicas importantes.\n\nPrimeiro: o jogo avança sempre no mesmo ritmo, 60 vezes por segundo. Assim ele funciona igual em qualquer computador.\n\nSegundo: cada chefe é um arquivo com as partes e os ataques, e um único motor lê todos. Corrigindo o motor, corrigimos os 24 chefes.\n\nUsamos o Claude Code como assistente no código, nos testes e na documentação, e isso está declarado no README. As ideias e as decisões foram nossas.");
 }
 
 // ------------------------------------------------ 5. Testes que mudaram o jogo

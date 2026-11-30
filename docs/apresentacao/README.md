@@ -87,6 +87,8 @@ Total: cerca de **5 min 20 s**.
 > Primeiro: o jogo avança sempre no **mesmo ritmo**, 60 vezes por segundo. Assim ele funciona igual em qualquer computador.
 >
 > Segundo: cada chefe é um **arquivo** com as partes e os ataques, e um único motor lê todos. Corrigindo o motor, corrigimos os 24 chefes.
+>
+> Usamos o **Claude Code** como assistente no código, nos testes e na documentação, e isso está declarado no README. As ideias e as decisões foram nossas.
 
 **Slide 5 · Testes que mudaram o jogo (1:20)**
 
@@ -116,7 +118,7 @@ Esta parte **não é para ler na apresentação**. É para vocês entenderem os 
 
 | Decisão | Por quê | Se perguntarem mais |
 |---|---|---|
-| **JavaScript em vez de pygame** | Roda no navegador de qualquer computador ou celular, sem instalar nada. O professor joga pelo link. A disciplina inclui web e mobile. | Cada envio para o GitHub publica o site sozinho na Vercel, de graça. |
+| **JavaScript em vez de pygame** | Roda no navegador de qualquer computador ou celular, sem instalar nada: o jogo abre por um link. A disciplina inclui web e mobile. | Cada envio para o GitHub publica o site sozinho na Vercel, de graça. |
 | **Sem engine** (Unity, Godot, Phaser) | A disciplina ensina os fundamentos e o enunciado diz que "a lógica do jogo é escrita pelo grupo". Uma engine esconde o laço, a colisão e o desenho; escrevendo à mão, a gente aprende como funcionam. | O código inteiro tem menos de 1 MB e abre direto no navegador; com uma engine, o jogo precisaria ser exportado/compilado e carregaria o motor dela junto. Como o escopo era controlado, escrever o motor custou pouco. |
 | **Laço com passo fixo de 1/60 s** | Se o jogo andasse "o tempo que passou desde o último quadro", ele ficaria diferente em cada monitor: num computador lento, um tiro rápido poderia pular por cima do alvo sem acertar. Com passo fixo, a simulação avança sempre do mesmo jeito, em qualquer máquina. | Se a aba fica em segundo plano, o jogo limita o atraso a 0,25 s para não tentar "recuperar" vários segundos de uma vez (`src/core/Game.js`). |
 | **Cada tela é um estado (cena)** | Menu, luta, mapa e história têm regras diferentes. Separar em cenas deixa cada uma simples, e trocar de tela é só trocar a cena ativa. | `game.changeScene(...)` em `src/core/Game.js`; as cenas ficam em `src/scenes/`. |
