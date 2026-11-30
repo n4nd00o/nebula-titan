@@ -169,17 +169,25 @@ function qr(slide, x, y, size, side) {
   });
   s.addText([
     { text: 'JavaScript + Canvas + Web Audio, sem engine', options: { bold: true, color: C.gold, breakLine: true } },
-    { text: 'Por que JavaScript: roda no navegador e no celular, abre por um link.', options: { bullet: true, breakLine: true } },
-    { text: 'Por que sem engine: mais leve e portável, não precisa instalar nada.', options: { bullet: true, breakLine: true } },
-    { text: 'Arte e som gerados por código: nenhum arquivo de terceiros para licenciar.', options: { bullet: true } },
-  ], { x: 0.5, y: 2.65, w: 4.7, h: 2.3, fontFace: BODY, fontSize: 14, color: C.text, margin: 0, valign: 'top', paraSpaceAfter: 4, isTextBox: true });
+    { text: 'JavaScript: abre no navegador, até no celular.', options: { bullet: true, breakLine: true } },
+    { text: 'Sem engine: mais leve, sem instalar nada.', options: { bullet: true, breakLine: true } },
+    { text: 'Arte e som feitos por código.', options: { bullet: true } },
+  ], { x: 0.5, y: 2.65, w: 4.7, h: 1.7, fontFace: BODY, fontSize: 14, color: C.text, margin: 0, valign: 'top', paraSpaceAfter: 4, isTextBox: true });
+  // Pipeline: a cada envio, os testes rodam no GitHub Actions e a Vercel atualiza o site.
+  s.addText('PIPELINE A CADA ENVIO', { x: 0.5, y: 4.26, w: 4.7, h: 0.25, fontFace: HEAD, fontSize: 10, bold: true, color: C.pink, margin: 0, isTextBox: true });
+  ['GitHub', '362 testes', 'Site no ar'].forEach((label, i) => {
+    const x = 0.5 + i * 1.65;
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 4.54, w: 1.3, h: 0.36, rectRadius: 0.06, fill: { color: C.panel }, line: { color: [C.muted, C.gold, C.green][i], width: 1.5 } });
+    s.addText(label, { x, y: 4.54, w: 1.3, h: 0.36, fontFace: BODY, fontSize: 12, bold: true, color: C.text, align: 'center', valign: 'middle', margin: 0, isTextBox: true });
+    if (i < 2) s.addText('→', { x: x + 1.3, y: 4.54, w: 0.35, h: 0.36, fontFace: BODY, fontSize: 16, bold: true, color: C.muted, align: 'center', valign: 'middle', margin: 0, isTextBox: true });
+  });
   // Decisões técnicas com o motivo de cada uma (v1.8: mais explicação técnica).
   [
     ['Laço com passo fixo', 'Sempre 1/60 s por vez: mesmo resultado em qualquer PC, sem tiro pulando o alvo.', C.cyan, 1.4],
     ['Chefes como dados', 'Um motor lê o arquivo de cada chefe. São 24: corrigir o motor corrige todos.', C.gold, 2.6],
     ['Uso de IA (declarado)', 'Claude Code como assistente em código, testes e documentação. Ideias e decisões do grupo.', C.pink, 3.8],
   ].forEach(([head, body, color, y]) => card(s, { x: 5.5, y, w: 4, h: 1.12, head, body, color }));
-  s.addNotes("Fizemos o jogo em JavaScript, sem engine. JavaScript porque roda no navegador: o jogo abre por um link, até no celular. Sem engine porque julgamos ser mais leve e mais portável, uma vez que não irá precisar instalar nada.\n\nDuas decisões técnicas importantes.\n\nPrimeiro: o jogo avança sempre no mesmo ritmo, 60 vezes por segundo. Assim ele funciona igual em qualquer computador.\n\nSegundo: cada chefe é um arquivo com as partes e os ataques, e um único motor lê todos. Corrigindo o motor, corrigimos os 24 chefes.\n\nUsamos o Claude Code como assistente no código, nos testes e na documentação, e isso está declarado no README. As ideias e as decisões foram nossas.");
+  s.addNotes("Fizemos o jogo em JavaScript, sem engine. JavaScript porque roda no navegador: o jogo abre por um link, até no celular. Sem engine porque julgamos ser mais leve e mais portável, uma vez que não irá precisar instalar nada.\n\nDuas decisões técnicas importantes.\n\nPrimeiro: o jogo avança sempre no mesmo ritmo, 60 vezes por segundo. Assim ele funciona igual em qualquer computador.\n\nSegundo: cada chefe é um arquivo com as partes e os ataques, e um único motor lê todos. Corrigindo o motor, corrigimos os 24 chefes.\n\nTudo isso passa por um pipeline: a cada envio para o GitHub, os 362 testes rodam sozinhos, e o site é atualizado sozinho na Vercel.\n\nUsamos o Claude Code como assistente no código, nos testes e na documentação, e isso está declarado no README. As ideias e as decisões foram nossas.");
 }
 
 // ------------------------------------------------ 5. Testes que mudaram o jogo

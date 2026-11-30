@@ -26,11 +26,11 @@ O enunciado sugere: história e objetivo, demonstração jogando, o que cada um 
 | | Slide 2 · Design | 0:45 |
 | | Slide 3 · História | 0:40 |
 | | Demonstração (vídeo do slide 3) | 1:00 |
-| **Luiz** | Slide 4 · Como o jogo funciona por dentro | 1:00 |
+| **Luiz** | Slide 4 · Como o jogo funciona por dentro | 1:10 |
 | | Slide 5 · Testes que mudaram o jogo | 1:20 |
 | | Slide 6 · Fechamento | 0:15 |
 
-Total: cerca de **5 min 20 s**.
+Total: cerca de **5 min 30 s**.
 
 > **Não precisa decorar.** As falas são curtas de propósito: frases simples, uma ideia por frase. Os *lembretes* trazem as palavras-chave, e dá para falar com as próprias palavras. As mesmas falas estão nas **anotações** do PowerPoint, sem o nome de quem fala.
 
@@ -78,7 +78,7 @@ Total: cerca de **5 min 20 s**.
 
 ### Luiz: parte técnica, testes e fechamento
 
-**Slide 4 · Como o jogo funciona por dentro (1:00)**
+**Slide 4 · Como o jogo funciona por dentro (1:10)**
 
 > Fizemos o jogo em **JavaScript**, sem engine. JavaScript porque roda no navegador: o jogo abre por um link, até no celular. Sem engine porque julgamos ser mais leve e mais portável, uma vez que não irá precisar instalar nada.
 >
@@ -87,6 +87,8 @@ Total: cerca de **5 min 20 s**.
 > Primeiro: o jogo avança sempre no **mesmo ritmo**, 60 vezes por segundo. Assim ele funciona igual em qualquer computador.
 >
 > Segundo: cada chefe é um **arquivo** com as partes e os ataques, e um único motor lê todos. Corrigindo o motor, corrigimos os 24 chefes.
+>
+> Tudo isso passa por um **pipeline**: a cada envio para o GitHub, os 362 testes rodam sozinhos, e o site é atualizado sozinho na Vercel.
 >
 > Usamos o **Claude Code** como assistente no código, nos testes e na documentação, e isso está declarado no README. As ideias e as decisões foram nossas.
 
@@ -167,6 +169,7 @@ Tudo isso está registrado, com mais detalhe, no [diário de desenvolvimento](..
 | O que é QA? E teste de regressão? | Luiz | QA é garantir a qualidade testando: no nosso caso, 362 testes que rodam sozinhos a cada mudança. Teste de regressão é o que garante que um bug corrigido não volta, como o da Hidra vencida parada. |
 | Como vocês sabem que nenhum chefe é imortal? | Luiz | Um teste joga cada chefe atirando de baixo, como o jogador, e falha se algum alvo não puder ser atingido (`tests/reachability.test.js`). |
 | Por que passo fixo no laço? | Luiz | Para o jogo andar igual em qualquer computador: com o tempo variável, num PC lento um tiro rápido podia atravessar o alvo sem acertar. |
+| O que é o pipeline? | Luiz | O caminho automático de cada mudança: o código vai para o GitHub, o GitHub Actions roda os 362 testes (`.github/workflows/ci.yml`) e a Vercel publica o site. Os testes avisam se algo quebrou; a publicação acontece a cada envio para a `main`. |
 | Como foi o uso de IA? | Luiz | Claude Code como assistente; tudo foi revisado, testado e jogado pelo grupo. A declaração está no README, item 9. |
 | Como a dificuldade aumenta? | Nathan | Cada mundo tem inimigos mais rápidos e resistentes, e os chefes de mundo ganham vida e ataque conforme os buffs do jogador. |
 | Por que a história com a Vega? | Nathan | Ela explica as mecânicas: os buffs são os núcleos de energia dos chefes e os mundos são a rota até o Ômega. Os textos ficam em `src/story/story.js`. |
