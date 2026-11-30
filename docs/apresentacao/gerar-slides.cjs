@@ -99,61 +99,13 @@ function qr(slide, x, y, size, side) {
   s.addText(`${team.course} · Prof. ${team.professor}`, { x: 0.5, y: 4.65, w: 5.8, h: 0.3, fontFace: BODY, fontSize: 11, color: C.muted, margin: 0, isTextBox: true });
   shot(s, 'luta-tita.png', 7.0, 0.45, 3.2, null);
   qr(s, 6.65, 3.9, 0.95, true);
-  s.addNotes("LEMBRETE: grupo, nome do jogo, chefes feitos de partes.\n\nBoa noite, professor. Somos o Grupo 19: Luiz, Luccas e Nathan.\nNosso jogo é o Nebula Titan, um jogo de nave em que os chefes são feitos de partes. Cada parte que você destrói muda o chefe.");
+  s.addNotes("Boa noite, professor e a todos.\n\nNosso jogo é o Nebula Titan, um jogo de nave em que os chefes são feitos de partes. Cada parte que você destrói muda o chefe.\nNosso grupo é composto por mim, Luiz, pelo Luccas e pelo Nathan.\n\nAgora o Nathan fala do design e da história.");
 }
 
-// ------------------------------------------------- 2. Linguagem e tecnologia
+// ------------------------------------------------------- 2. Ideias de design
 {
   const s = pres.addSlide({ masterName: 'NT_CONTEUDO' });
-  title(s, 'Como o jogo funciona por dentro', '01 · TECNOLOGIA');
-  const stats = [
-    ['0', 'bibliotecas', C.green],
-    ['60', 'quadros/s', C.cyan],
-    ['362', 'testes', C.gold],
-  ];
-  stats.forEach(([n, label, color], i) => {
-    const x = 0.5 + i * 1.55;
-    s.addText(n, { x, y: 1.45, w: 1.45, h: 0.75, fontFace: HEAD, fontSize: 40, bold: true, color, margin: 0, isTextBox: true });
-    s.addText(label, { x, y: 2.2, w: 1.45, h: 0.3, fontFace: BODY, fontSize: 12, color: C.muted, margin: 0, isTextBox: true });
-  });
-  s.addText([
-    { text: 'JavaScript + Canvas + Web Audio, sem engine', options: { bold: true, color: C.gold, breakLine: true } },
-    { text: 'Por que não pygame: roda no navegador e no celular; o professor joga pelo link.', options: { bullet: true, breakLine: true } },
-    { text: 'Por que sem engine: o enunciado pede a lógica nossa; aprendemos laço, colisão e desenho.', options: { bullet: true, breakLine: true } },
-    { text: 'Arte e som gerados por código: nenhum arquivo de terceiros para licenciar.', options: { bullet: true } },
-  ], { x: 0.5, y: 2.65, w: 4.7, h: 2.3, fontFace: BODY, fontSize: 14, color: C.text, margin: 0, valign: 'top', paraSpaceAfter: 4, isTextBox: true });
-  // Decisões técnicas com o motivo de cada uma (v1.8: mais explicação técnica).
-  [
-    ['Laço com passo fixo', 'Sempre 1/60 s por vez: mesmo resultado em qualquer PC, sem tiro pulando o alvo.', C.cyan, 1.4],
-    ['Chefes como dados', 'Um motor lê o arquivo de cada chefe. São 24: corrigir o motor corrige todos.', C.gold, 2.6],
-    ['Uso de IA (declarado)', 'Claude Code em código, testes, docs e slides. Ideias e decisões do grupo.', C.pink, 3.8],
-  ].forEach(([head, body, color, y]) => card(s, { x: 5.5, y, w: 4, h: 1.12, head, body, color }));
-  s.addNotes("LEMBRETE: JavaScript no navegador, sem engine, ritmo fixo, chefes em arquivos, IA declarada.\n\nFizemos o jogo em JavaScript, sem engine. JavaScript porque roda no navegador: o jogo abre por um link, até no celular. Sem engine porque o enunciado pede que a lógica seja nossa.\n\nDuas decisões técnicas importantes.\nPrimeiro: o jogo avança sempre no mesmo ritmo, 60 vezes por segundo. Assim ele funciona igual em qualquer computador.\nSegundo: cada chefe é um arquivo com as partes e os ataques, e um único motor lê todos. Corrigindo o motor, corrigimos os 24 chefes.\n\nUsamos o Claude Code como assistente, e isso está declarado no README.");
-}
-
-// ------------------------------------------------ 3. Decisões técnicas, dificuldade e IA
-{
-  const s = pres.addSlide({ masterName: 'NT_CONTEUDO' });
-  title(s, 'Testes que mudaram o jogo', '02 · TESTES E QUALIDADE');
-  // Cada cartão: tipo de teste, o que achamos e o que mudou (histórico em DIARIO_DE_DESENVOLVIMENTO.md).
-  const tests = [
-    ['Teste de jogo', '"Acerto, mas não conta." Acerto passou a seguir o desenho: fase 1 de 84 s para 46 s.', C.cyan],
-    ['Teste visual', 'Chefe final invisível com os testes passando. Agora toda tela é conferida por captura.', C.green],
-    ['QA automatizado', 'Três chefes imortais. Um teste joga cada chefe atirando de baixo e acusa o problema.', C.gold],
-    ['Pessoas próximas', 'Rápido demais e difícil no celular. Ajuda: inimigos -25% de vida, tiros 20% mais lentos.', C.pink],
-    ['Teste A/B', 'Joystick (A) × nave segue o dedo (B) no celular. O B foi o preferido e virou o padrão.', C.orange],
-    ['Feedback e simulação', 'Muito texto e sem tutorial; Hidra vencida parada. Vieram treino, dicas e a correção.', C.muted],
-  ];
-  tests.forEach(([head, body, color], i) => {
-    card(s, { x: 0.5 + (i % 3) * 3.05, y: 1.4 + Math.floor(i / 3) * 1.85, w: 2.9, h: 1.7, head, body, color });
-  });
-  s.addNotes("LEMBRETE: acerto que não contava, chefe invisível, chefes imortais, celular difícil, A/B, tutorial.\n\nQuase tudo que mudou no jogo veio de testes.\n\nNo primeiro teste, eu acertava o chefe e não contava. Corrigimos a área de acerto.\nO chefe final chegou a ficar invisível. Desde então, conferimos toda tela com uma captura.\nTambém achei chefes impossíveis de vencer. Criamos um teste automático que joga cada chefe e avisa se algum ficar imortal.\nMinha namorada achou o jogo rápido demais no celular. Então, no celular, os inimigos têm menos vida e os tiros são mais lentos.\nFizemos um teste A/B com dois controles de toque, e o preferido virou o padrão.\nE um jogador de fora pediu menos texto e um tutorial. Daí veio o treino de voo.\n\nAgora o Nathan fala do design e da história.");
-}
-
-// ------------------------------------------------------- 4. Ideias de design
-{
-  const s = pres.addSlide({ masterName: 'NT_CONTEUDO' });
-  title(s, 'Do Galaga a chefes que se desmontam', '03 · DESIGN');
+  title(s, 'Do Galaga a chefes que se desmontam', '01 · DESIGN');
   const ideas = [
     ['Chefes modulares', 'Asas, canhões e escudos são partes com vida própria. Arrancar uma muda o visual e os ataques.', C.pink],
     ['5 mundos', 'Setores com alienígenas em formação, 3 mini-chefes à escolha e um chefe por mundo, até o Ômega.', C.gold],
@@ -169,10 +121,10 @@ function qr(slide, x, y, size, side) {
   s.addNotes("LEMBRETE: Galaga, chefes em partes, cinco mundos, poderes, jogo justo.\n\nA gente partiu do Galaga, mas o foco são os chefes. Eles têm partes separadas, e cada parte destruída muda o chefe. Assim o jogador vê o efeito de cada tiro.\n\nSão cinco mundos. Cada mini-chefe dá um poder novo, e os chefes ficam mais fortes junto com você, para o jogo continuar desafiador.\n\nE o jogo tem que ser justo: os ataques são sempre avisados antes.");
 }
 
-// ------------------------------------------------------------- 5. História
+// ------------------------------------------------------------- 3. História e demonstração
 {
   const s = pres.addSlide({ masterName: 'NT_CONTEUDO' });
-  title(s, 'A última piloto da Aliança', '04 · HISTÓRIA');
+  title(s, 'A última piloto da Aliança', '02 · HISTÓRIA');
   const rows = [
     ['Premissa', 'Ano 2187. Vega foge na nave NT-01 para destruir o Ômega, no centro da galáxia.', C.gold],
     ['Conflito', 'A armada do Ômega, liderada pelo Titã, apagou as colônias e derrubou a frota.', C.pink],
@@ -198,7 +150,54 @@ function qr(slide, x, y, size, side) {
   });
   s.addText('Demonstração (clique para tocar)', { x: vx - 0.3, y: vy + vh + 0.08, w: vw + 0.6, h: 0.25, fontFace: BODY, fontSize: 10, italic: true, color: C.muted, align: 'center', margin: 0, isTextBox: true });
   qr(s, 8.25, 1.45, 1.1, false);
-  s.addNotes("LEMBRETE: Vega, Ômega, poderes = energia dos chefes, onde a história aparece.\n\nA história: a Vega é a última piloto da Aliança. A armada do Ômega apagou as colônias, e ela vai até o centro da galáxia para destruí-lo.\nOs poderes que você ganha são a energia dos chefes derrotados. A história aparece no começo, entre os mundos e nos dois finais.\n\nDEMONSTRAÇÃO (clique no vídeo): menu simples > introdução > treino rápido > inimigos em formação > P pausa, I mostra os poderes > controles no teclado > chefe, o amarelo marca o ponto fraco.\n\nFECHAMENTO: O Luiz fez a programação. Eu e o Luccas fizemos as músicas e as fases. Obrigado! Alguma pergunta?");
+  s.addNotes("LEMBRETE: Vega, Ômega, poderes = energia dos chefes, onde a história aparece.\n\nA história: a Vega é a última piloto da Aliança. A armada do Ômega apagou as colônias, e ela vai até o centro da galáxia para destruí-lo.\n\nOs poderes que você ganha são a energia dos chefes derrotados. A história aparece no começo, entre os mundos e nos dois finais.\n\nDEMONSTRAÇÃO (clique no vídeo): menu simples > introdução > treino rápido > inimigos em formação > P pausa, I mostra os poderes > controles no teclado > chefe, o amarelo marca o ponto fraco.\n\nAgora o Luiz explica como o jogo funciona por dentro.");
+}
+
+// ------------------------------------------------- 4. Como o jogo funciona por dentro
+{
+  const s = pres.addSlide({ masterName: 'NT_CONTEUDO' });
+  title(s, 'Como o jogo funciona por dentro', '03 · TECNOLOGIA');
+  const stats = [
+    ['0', 'bibliotecas', C.green],
+    ['60', 'quadros/s', C.cyan],
+    ['362', 'testes', C.gold],
+  ];
+  stats.forEach(([n, label, color], i) => {
+    const x = 0.5 + i * 1.55;
+    s.addText(n, { x, y: 1.45, w: 1.45, h: 0.75, fontFace: HEAD, fontSize: 40, bold: true, color, margin: 0, isTextBox: true });
+    s.addText(label, { x, y: 2.2, w: 1.45, h: 0.3, fontFace: BODY, fontSize: 12, color: C.muted, margin: 0, isTextBox: true });
+  });
+  s.addText([
+    { text: 'JavaScript + Canvas + Web Audio, sem engine', options: { bold: true, color: C.gold, breakLine: true } },
+    { text: 'Por que JavaScript: roda no navegador e no celular, abre por um link.', options: { bullet: true, breakLine: true } },
+    { text: 'Por que sem engine: mais leve e portável, não precisa instalar nada.', options: { bullet: true, breakLine: true } },
+    { text: 'Arte e som gerados por código: nenhum arquivo de terceiros para licenciar.', options: { bullet: true } },
+  ], { x: 0.5, y: 2.65, w: 4.7, h: 2.3, fontFace: BODY, fontSize: 14, color: C.text, margin: 0, valign: 'top', paraSpaceAfter: 4, isTextBox: true });
+  // Decisões técnicas com o motivo de cada uma (v1.8: mais explicação técnica).
+  [
+    ['Laço com passo fixo', 'Sempre 1/60 s por vez: mesmo resultado em qualquer computador, sem tiro pulando o alvo.', C.cyan, 1.45],
+    ['Chefes como dados', 'Um motor lê o arquivo de cada chefe. São 24: corrigir o motor corrige todos.', C.gold, 3.3],
+  ].forEach(([head, body, color, y]) => card(s, { x: 5.5, y, w: 4, h: 1.6, head, body, color }));
+  s.addNotes("Fizemos o jogo em JavaScript, sem engine. JavaScript porque roda no navegador: o jogo abre por um link, até no celular. Sem engine porque julgamos ser mais leve e mais portável, uma vez que não irá precisar instalar nada.\n\nDuas decisões técnicas importantes.\n\nPrimeiro: o jogo avança sempre no mesmo ritmo, 60 vezes por segundo. Assim ele funciona igual em qualquer computador.\n\nSegundo: cada chefe é um arquivo com as partes e os ataques, e um único motor lê todos. Corrigindo o motor, corrigimos os 24 chefes.");
+}
+
+// ------------------------------------------------ 5. Testes que mudaram o jogo
+{
+  const s = pres.addSlide({ masterName: 'NT_CONTEUDO' });
+  title(s, 'Testes que mudaram o jogo', '04 · TESTES E QUALIDADE');
+  // Cada cartão: tipo de teste, o que achamos e o que mudou (histórico em DIARIO_DE_DESENVOLVIMENTO.md).
+  const tests = [
+    ['Teste de jogo', '"Acerto, mas não conta." Acerto passou a seguir o desenho: fase 1 de 84 s para 46 s.', C.cyan],
+    ['Teste visual', 'Chefe final invisível com os testes passando. Agora toda tela é conferida por captura.', C.green],
+    ['QA automatizado', 'Três chefes imortais. Um teste joga cada chefe atirando de baixo e acusa o problema.', C.gold],
+    ['Pessoas próximas', 'Rápido demais e difícil no celular. Ajuda: inimigos -25% de vida, tiros 20% mais lentos.', C.pink],
+    ['Teste A/B', 'Joystick (A) × nave segue o dedo (B) no celular. O B foi o preferido e virou o padrão.', C.orange],
+    ['Feedback e simulação', 'Muito texto e sem tutorial; Hidra vencida parada. Vieram treino, dicas e a correção.', C.muted],
+  ];
+  tests.forEach(([head, body, color], i) => {
+    card(s, { x: 0.5 + (i % 3) * 3.05, y: 1.4 + Math.floor(i / 3) * 1.85, w: 2.9, h: 1.7, head, body, color });
+  });
+  s.addNotes("Quase tudo que mudou no jogo veio de testes.\n\nNo primeiro teste, eu acertava o chefe e não contava. Corrigimos a área de acerto.\n\nO chefe final chegou a ficar invisível. Desde então, conferimos toda tela com uma captura.\n\nTambém achei chefes impossíveis de vencer. Criamos um teste automático que joga cada chefe e avisa se algum ficar imortal.\n\nMinha namorada achou o jogo rápido demais no celular. Então, no celular, os inimigos têm menos vida e os tiros são mais lentos.\n\nFizemos um teste A/B com dois controles de toque, e o preferido virou o padrão.\n\nE um jogador de fora pediu menos texto e um tutorial. Daí veio o treino de voo.\n\nFECHAMENTO: Eu fiz a programação. O Luccas e o Nathan fizeram as músicas e as fases. Obrigado! Alguma pergunta?");
 }
 
 // Grava sem as entradas de pasta que o pptxgenjs coloca no ZIP (o OneDrive e

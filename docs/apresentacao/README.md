@@ -8,9 +8,9 @@
 
 **Slides:** [`Nebula-Titan-Apresentacao.pptx`](Nebula-Titan-Apresentacao.pptx), 5 slides, abre no PowerPoint e no Google Slides. Cada slide tem **anotações do apresentador** com o que falar.
 
-**Vídeo da demonstração:** [`demonstracao.mp4`](demonstracao.mp4), 80 segundos, sem som, gravado na **v1.8**. Ele está **dentro do slide 5** (clique no vídeo para tocar no PowerPoint) e também solto nesta pasta, para abrir em qualquer player. Foi gravado do jogo real, como alguém jogando pela primeira vez: menu da primeira vez → introdução da história → Treino de Voo → primeiro setor → pausa e Meus Buffs → menu completo → tela CONTROLES (teclado desenhado) → Duelo com o Titã, em que uma asa do chefe é destruída. Na gravação a nave estava invencível e o piloto era automático, para o vídeo não depender de ninguém jogar bem.
+**Vídeo da demonstração:** [`demonstracao.mp4`](demonstracao.mp4), 80 segundos, sem som, gravado na **v1.8**. Ele está **dentro do slide 3** (clique no vídeo para tocar no PowerPoint) e também solto nesta pasta, para abrir em qualquer player. Foi gravado do jogo real, como alguém jogando pela primeira vez: menu da primeira vez → introdução da história → Treino de Voo → primeiro setor → pausa e Meus Buffs → menu completo → tela CONTROLES (teclado desenhado) → Duelo com o Titã, em que uma asa do chefe é destruída. Na gravação a nave estava invencível e o piloto era automático, para o vídeo não depender de ninguém jogar bem.
 
-**QR code:** na **capa** e no **slide 5**, abre [nebula-titan.vercel.app](https://nebula-titan.vercel.app) para quem quiser jogar no celular. A imagem também está em [`docs/images/qr-jogo.png`](../images/qr-jogo.png).
+**QR code:** na **capa** e no **slide 3**, abre [nebula-titan.vercel.app](https://nebula-titan.vercel.app) para quem quiser jogar no celular. A imagem também está em [`docs/images/qr-jogo.png`](../images/qr-jogo.png).
 
 **Jogo para a demonstração:** [nebula-titan.vercel.app](https://nebula-titan.vercel.app) (ou `npm start` → http://localhost:5173).
 
@@ -18,49 +18,81 @@
 
 O enunciado sugere: história e objetivo, demonstração jogando, o que cada um fez, uma dificuldade técnica e como foi resolvida, uso de IA. Tudo isso está no roteiro abaixo.
 
-**Divisão em dois blocos, sem alternar:** o **Luiz** abre e apresenta toda a parte técnica: tecnologia e os testes que mudaram o jogo (slides 1 a 3). Depois passa a palavra uma única vez, e o **Nathan** apresenta as escolhas de design e a história (slides 4 e 5), faz a demonstração e fecha. O Luccas não apresenta, mas é citado na abertura e no fechamento.
+**Ordem:** primeiro o jogo (design, história e demonstração), depois como ele funciona por dentro. O **Luiz** abre, o **Nathan** apresenta design, história e a demonstração, e o **Luiz** volta para a parte técnica, os testes e o fechamento. O Luccas não apresenta, mas é citado na abertura e no fechamento.
 
-| Bloco | Parte | Tempo |
+| Quem | Parte | Tempo |
 |---|---|---|
-| **Luiz** (técnico) | Slide 1 · Capa | 0:20 |
-| | Slide 2 · Como o jogo funciona por dentro (tecnologia, decisões técnicas, IA) | 1:00 |
-| | Slide 3 · Testes que mudaram o jogo | 1:20 |
-| **Nathan** (design) | Slide 4 · Design | 0:45 |
-| | Slide 5 · História | 0:40 |
-| | Demonstração | 1:00 |
+| **Luiz** | Slide 1 · Capa | 0:20 |
+| **Nathan** | Slide 2 · Design | 0:45 |
+| | Slide 3 · História | 0:40 |
+| | Demonstração (vídeo do slide 3) | 1:00 |
+| **Luiz** | Slide 4 · Como o jogo funciona por dentro | 1:00 |
+| | Slide 5 · Testes que mudaram o jogo | 1:20 |
 | | Fechamento | 0:15 |
 
 Total: cerca de **5 min 20 s**.
 
-> **Não precisa decorar.** As falas são curtas de propósito: frases simples, uma ideia por frase. Antes de cada fala há um *lembrete* com as palavras-chave; com ele, dá para falar com as próprias palavras. As mesmas falas estão nas **anotações** do PowerPoint, sem o nome de quem fala.
+> **Não precisa decorar.** As falas são curtas de propósito: frases simples, uma ideia por frase. Os *lembretes* trazem as palavras-chave, e dá para falar com as próprias palavras. As mesmas falas estão nas **anotações** do PowerPoint, sem o nome de quem fala.
 
-### Bloco do Luiz: parte técnica
+### Luiz: abertura
 
 **Slide 1 · Capa (0:20)**
 
-*Lembrete: grupo, nome do jogo, chefes feitos de partes.*
-
-> Boa noite, professor. Somos o Grupo 19: Luiz, Luccas e Nathan.
+> Boa noite, professor e a todos.
 >
 > Nosso jogo é o **Nebula Titan**, um jogo de nave em que os chefes são feitos de partes. Cada parte que você destrói muda o chefe.
+>
+> Nosso grupo é composto por mim, Luiz, pelo Luccas e pelo Nathan.
+>
+> Agora o Nathan fala do design e da história.
 
-**Slide 2 · Como o jogo funciona por dentro (1:00)**
+### Nathan: design, história e demonstração
 
-*Lembrete: JavaScript no navegador, sem engine, ritmo fixo, chefes em arquivos, IA declarada.*
+**Slide 2 · Design (0:45)**
 
-> Fizemos o jogo em **JavaScript**, sem engine. JavaScript porque roda no navegador: o jogo abre por um link, até no celular. Sem engine porque o enunciado pede que a lógica seja nossa.
+*Lembrete: Galaga, chefes em partes, cinco mundos, poderes, jogo justo.*
+
+> A gente partiu do Galaga, mas o foco são os **chefes**. Eles têm partes separadas, e cada parte destruída muda o chefe. Assim o jogador vê o efeito de cada tiro.
+>
+> São **cinco mundos**. Cada mini-chefe dá um poder novo, e os chefes ficam mais fortes junto com você, para o jogo continuar desafiador.
+>
+> E o jogo tem que ser **justo**: os ataques são sempre avisados antes.
+
+**Slide 3 · História (0:40)**
+
+*Lembrete: Vega, Ômega, poderes = energia dos chefes, onde a história aparece.*
+
+> A história: a **Vega** é a última piloto da Aliança. A armada do **Ômega** apagou as colônias, e ela vai até o centro da galáxia para destruí-lo.
+>
+> Os poderes que você ganha são a energia dos chefes derrotados. A história aparece no começo, entre os mundos e nos dois finais.
+
+**Demonstração (1:00)**: o vídeo do slide 3 roda (um clique nele) e o Nathan comenta cada cena com uma frase curta. Se forem jogar ao vivo, a coluna da esquerda diz o que fazer.
+
+| No vídeo / no jogo | O que falar |
+|---|---|
+| Menu com 3 opções → **INICIAR JOGO** | Na primeira vez, o menu é simples. |
+| Introdução (ENTER, depois ESC) | Aqui começa a história. |
+| **Treino de Voo** (mover, alvos, P) | Antes de jogar, tem um treino rápido. |
+| Primeiro setor | Os inimigos vêm em formação, como no Galaga. |
+| **P** e depois **I** | P pausa, e I mostra os poderes. |
+| Menu completo → **CONTROLES** | Os controles aparecem num teclado. |
+| **DUELO** com o Titã | Aqui é um chefe. O amarelo marca o ponto fraco. |
+
+> Agora o Luiz explica como o jogo funciona por dentro.
+
+### Luiz: parte técnica, testes e fechamento
+
+**Slide 4 · Como o jogo funciona por dentro (1:00)**
+
+> Fizemos o jogo em **JavaScript**, sem engine. JavaScript porque roda no navegador: o jogo abre por um link, até no celular. Sem engine porque julgamos ser mais leve e mais portável, uma vez que não irá precisar instalar nada.
 >
 > Duas decisões técnicas importantes.
 >
 > Primeiro: o jogo avança sempre no **mesmo ritmo**, 60 vezes por segundo. Assim ele funciona igual em qualquer computador.
 >
 > Segundo: cada chefe é um **arquivo** com as partes e os ataques, e um único motor lê todos. Corrigindo o motor, corrigimos os 24 chefes.
->
-> Usamos o **Claude Code** como assistente, e isso está declarado no README.
 
-**Slide 3 · Testes que mudaram o jogo (1:20)**
-
-*Lembrete: acerto que não contava, chefe invisível, chefes imortais, celular difícil, A/B, tutorial.*
+**Slide 5 · Testes que mudaram o jogo (1:20)**
 
 > Quase tudo que mudou no jogo veio de **testes**.
 >
@@ -75,44 +107,10 @@ Total: cerca de **5 min 20 s**.
 > Fizemos um **teste A/B** com dois controles de toque, e o preferido virou o padrão.
 >
 > E um jogador de fora pediu **menos texto e um tutorial**. Daí veio o treino de voo.
->
-> Agora o Nathan fala do design e da história.
-
-### Bloco do Nathan: design, história e demonstração
-
-**Slide 4 · Design (0:45)**
-
-*Lembrete: Galaga, chefes em partes, cinco mundos, poderes, jogo justo.*
-
-> A gente partiu do Galaga, mas o foco são os **chefes**. Eles têm partes separadas, e cada parte destruída muda o chefe. Assim o jogador vê o efeito de cada tiro.
->
-> São **cinco mundos**. Cada mini-chefe dá um poder novo, e os chefes ficam mais fortes junto com você, para o jogo continuar desafiador.
->
-> E o jogo tem que ser **justo**: os ataques são sempre avisados antes.
-
-**Slide 5 · História (0:40)**
-
-*Lembrete: Vega, Ômega, poderes = energia dos chefes, onde a história aparece.*
-
-> A história: a **Vega** é a última piloto da Aliança. A armada do **Ômega** apagou as colônias, e ela vai até o centro da galáxia para destruí-lo.
->
-> Os poderes que você ganha são a energia dos chefes derrotados. A história aparece no começo, entre os mundos e nos dois finais.
-
-**Demonstração (1:00)**: o vídeo do slide 5 roda (um clique nele) e o Nathan comenta cada cena com uma frase curta. Se forem jogar ao vivo, a coluna da esquerda diz o que fazer.
-
-| No vídeo / no jogo | O que falar |
-|---|---|
-| Menu com 3 opções → **INICIAR JOGO** | Na primeira vez, o menu é simples. |
-| Introdução (ENTER, depois ESC) | Aqui começa a história. |
-| **Treino de Voo** (mover, alvos, P) | Antes de jogar, tem um treino rápido. |
-| Primeiro setor | Os inimigos vêm em formação, como no Galaga. |
-| **P** e depois **I** | P pausa, e I mostra os poderes. |
-| Menu completo → **CONTROLES** | Os controles aparecem num teclado. |
-| **DUELO** com o Titã | Aqui é um chefe. O amarelo marca o ponto fraco. |
 
 **Fechamento (0:15)**
 
-> O Luiz fez a programação. Eu e o Luccas fizemos as músicas e as fases. Obrigado! Alguma pergunta?
+> Eu fiz a programação. O Luccas e o Nathan fizeram as músicas e as fases. Obrigado! Alguma pergunta?
 
 ### Por que decidimos assim (para estudar antes)
 
@@ -177,7 +175,7 @@ Tudo isso está registrado, com mais detalhe, no [diário de desenvolvimento](..
 
 ### Antes de começar
 
-- Teste o vídeo do slide 5 no computador da sala. Se o PowerPoint de lá não tocar vídeo, abra o `demonstracao.mp4` direto.
+- Teste o vídeo do slide 3 no computador da sala. Se o PowerPoint de lá não tocar vídeo, abra o `demonstracao.mp4` direto.
 - Deixe o jogo aberto em outra aba, caso queiram jogar ao vivo: [nebula-titan.vercel.app](https://nebula-titan.vercel.app).
 - Teste o som da sala: a música e os efeitos também contam na nota.
 - Se a internet falhar, rode `npm start` e abra http://localhost:5173.
